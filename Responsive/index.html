@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loja Responsiva - Produtos Top</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    /* Reset básico */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body, h1, h2, h3, p, ul {
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+    }
+    body {
+      background-color: #f5f7fa;
+      line-height: 1.6;
+    }
+
+    /* Container principal com Grid */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 320px auto 1fr auto;
+      grid-template-areas:
+        "header"
+        "banner"
+        "nav"
+        "products"
+        "footer";
+      gap: 1.5rem;
+    }
+
+    /* Header */
+    header {
+      grid-area: header;
+      background-color: #2c3e50;
+      color: white;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    /* Menu Hambúrguer */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      position: absolute;
+      left: 20px;
+    }
+    .hamburger div {
+      width: 28px;
+      height: 3px;
+      background-color: white;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Navegação */
+    nav {
+      grid-area: nav;
+      background-color: white;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+    nav ul li {
+      font-weight: 600;
+      cursor: pointer;
+      color: #34495e;
+      transition: color 0.25s ease;
+    }
+    nav ul li:hover {
+      color: #2980b9;
+    }
+
+    /* Banner */
+    .banner {
+      grid-area: banner;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgb(0 0 0 / 0.15);
+    }
+    .banner img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Produtos */
+    .products {
+      grid-area: products;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+      padding: 0 1rem;
+    }
+    .product-item {
+      background-color: white;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .product-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgb(0 0 0 / 0.15);
+    }
+    .product-item img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+    }
+    .product-item p {
+      font-size: 1rem;
+      color: #2c3e50;
+    }
+    .product-item p strong {
+      font-size: 1.15rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #2980b9;
+    }
+
+    /* Footer */
+    footer {
+      grid-area: footer;
+      background-color: #2c3e50;
+      color: white;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      padding: 1.2rem 2rem;
+      border-radius: 8px;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+    footer div {
+      flex: 1 1 250px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        display: none;
+        background-color: white;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 3px 10px rgb(0 0 0 / 0.1);
+        position: absolute;
+        top: 70px;
+        left: 20px;
+        right: 20px;
+        z-index: 10;
+      }
+      nav ul.active {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+      }
+      header {
+        justify-content: flex-start;
+        position: relative;
+        padding-left: 60px;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+      .products {
+        padding: 0;
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </header>
+
+    <div class="banner">
+      <img src="img/banner.jpg" alt="Banner promocional" />
+    </div>
+
+    <nav>
+      <ul id="nav-menu" aria-label="Menu principal">
+        <li>Catálogo</li>
+        <li>Sobre</li>
+        <li>Contato</li>
+      </ul>
+    </nav>
+
+    <section class="products">
+      <div class="product-item">
+        <img src="img/tv.png" alt="Televisão" />
+        <p><strong>TV</strong></p>
+        <p>Televisão HD de alta qualidade</p>
+      </div>
+      <div class="product-item">
+        <img src="img/celular.webp" alt="Celular" />
+        <p><strong>Celular</strong></p>
+        <p>Celular semi-novo, ótimo estado</p>
+      </div>
+      <div class="product-item">
+        <img src="img/notebook.webp" alt="Notebook" />
+        <p><strong>Notebook</strong></p>
+        <p>Notebook de última geração, super rápido</p>
+      </div>
+      <div class="product-item">
+        <img src="img/teclado_gamer.webp" alt="Teclado Gamer" />
+        <p><strong>Teclado Gamer</strong></p>
+        <p>Teclado mecânico para jogos</p>
+      </div>
+      <div class="product-item">
+        <img src="img/fone_ouvido.jpg" alt="Fone de Ouvido" />
+        <p><strong>Fone de Ouvido</strong></p>
+        <p>Som de alta qualidade e isolamento acústico</p>
+      </div>
+      <div class="product-item">
+        <img src="img/mouse_gamer.jpg" alt="Mouse Gamer" />
+        <p><strong>Mouse Gamer</strong></p>
+        <p>Mouse para tornar seus jogos ainda melhores</p>
+      </div>
+      <div class="product-item">
+        <img src="img/apple watch.webp" alt="Smartwatch" />
+        <p><strong>Smartwatch</strong></p>
+        <p>Monitore sua saúde e receba notificações</p>
+      </div>
+      <div class="product-item">
+        <img src="img/tablet.webp" alt="Tablet" />
+        <p><strong>Tablet</strong></p>
+        <p>Tablet de última geração</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        Atendimento ao Cliente<br />
+        Seg–Sex: 8h às 17h<br />
+        Email: contato@gmail.com<br />
+        (99) 9999-999
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Toggle menu hambúrguer
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+    hamburger.addEventListener('keydown', (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        navMenu.classList.toggle('active');
+      }
+    });
+  </script>
+</body>
+</html>
